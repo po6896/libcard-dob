@@ -1,0 +1,13 @@
+name = "libcard-dob"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[triggers]
+crons = ["11 19 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "libcard-dob"
+database_id = "132af9e9-686d-46c4-a890-bf13e053615d"

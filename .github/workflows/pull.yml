@@ -1,0 +1,25 @@
+name: pull usage
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: |
+          curl -fsS "$STATS_URL" -o /tmp/usage.json
+          python3 -c "import json;d=json.load(open('/tmp/usage.json'));assert d['v']==1 and isinstance(d['rate'],dict)"
+          cp /tmp/usage.json docs/usage.json
+        env:
+          STATS_URL: ${{ vars.STATS_URL }}
+      - name: commit
+        run: |
+          git config user.name "usage-bot"
+          git config user.email "usage-bot@users.noreply.github.com"
+          git add docs/usage.json
+          git diff --cached --quiet || (git commit -m "usage" && git push)
